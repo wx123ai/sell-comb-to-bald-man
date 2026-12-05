@@ -23,6 +23,10 @@ def main() -> int:
     if not TEXT.strip():
         print("entry text is only whitespace", file=sys.stderr)
         return 1
+    # One line, and the line must actually sell the comb.
+    if "\n" in TEXT or "comb" not in TEXT.lower():
+        print("entry must be one line selling the comb", file=sys.stderr)
+        return 1
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     out = out_dir / "entry.txt"
